@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}\usepackage{amsmath,amssymb,amsthm,newtxtext,newtxmath}
+\newtheorem{lemma}{Lemma}
+\title{Supplement to ``Beyond Predicate Resolution: Robust Information Acquisition for Subjective Query Processing''}
+\author{Keito Inoshita}\date{}
+\begin{document}\maketitle
+The main proofs are in the paper. This document gives the details that are only summarized there. The notation follows the paper.
+
+\section{Factorization of the stopping probability}
+Let the panel be asked in uniformly random order. Given $K$, every sequence of $m$ answers with $x$ yes answers has the same probability $h_s(K)/\binom mx$. Along a sequence, the policy continues or stops with probabilities that depend only on the visited states. The probability of following a sequence and stopping at $s$ is therefore $h_s(K)/\binom mx$ times a product that does not depend on $K$. Summing over the $\binom mx$ sequences gives $P(\text{stop in }s\mid K)=\tau_sh_s(K)$. The recursion for $r_{m,x}$ in the paper follows from $h_{m-1,x-1}(K)\,\frac{K-x+1}{M-m+1}=\frac xm h_{m,x}(K)$ and $h_{m-1,x}(K)\,\frac{M-K-(m-1-x)}{M-m+1}=\frac{m-x}m h_{m,x}(K)$.
+
+\section{Replacing a repaired output by a function of the final state}
+In the proof of the bound on the price, the repaired procedure either stops where $A$ stopped or asks the whole panel. Its output $A'$ in the final state $s$ with $m=M$ still depends on where $A$ stopped. Let $\bar A(s)=E[A'\mid s]$. At $m=M$ we have $K=x$, so the conditional mean given $s$ is a mean for one fixed $K$ and does not depend on $\pi_0$. At $m<M$ the output is already a function of $s$. Hence $E[\bar A\mid K]=E[A'\mid K]$ for every $K$, the cost is unchanged, and $\mathrm{Var}(\bar A)\le\mathrm{Var}(A')$ by the law of total variance.
+
+\section{Monotonicity in the number of positive items}
+For $T<T'$, a sample from a database with $T'$ positive items is obtained from a database with $T$ positive items by changing $T'-T$ items from negative to positive. With the same sample, $H\le H'$. For $t>0$ and $u_1>u_0$, the function $(1+tu_1)^H(1+tu_0)^{n-H}$ increases in $H$, so $D_t(T)\le D_t(T')$. For $t<0$ it decreases. The same coupling shows that the upper tail of $S$ increases in $T$ and the lower tail decreases. With enclosures, the argument needs $u_1^+>u_0^+$ for $t>0$ and the upper tail, and $u_1^->u_0^-$ for $t<0$ and the lower tail.
+
+\section{Residuals of the constraint}
+Let $u_j^-\le E[Y\mid K]\le u_j^+$ for all $K$ with $g(K)=j$.
+\begin{lemma}
+(a) If each $u_j$ in $D_t$ is replaced by $u_j^+$ for $t>0$ and by $u_j^-$ for $t<0$, then $E[E_t(T)]\le1$ at the true $T$.
+(b) Let $S$ be the number of rounded outputs equal to 1. If the upper tail is computed with $u_j^+$ and the lower tail with $u_j^-$, then the two one-sided tests at level $\alpha/2$ give an interval with coverage at least $1-\alpha$.
+\end{lemma}
+\begin{proof}
+(a) Given the sample, the expectation of the numerator is $\prod_i(1+tE[Y_i\mid K_i])$. Each factor is at most $1+tu_{g(K_i)}^+$ for $t>0$ and at most $1+tu_{g(K_i)}^-$ for $t<0$. Averaging over the sample gives the modified $D_t(T)$ as an upper bound.
+(b) Given the sample, the rounded outputs are independent Bernoulli variables with means $p_i\in[u^-_{g(K_i)},u^+_{g(K_i)}]$. Using one uniform variable per item, they are bounded above by Bernoulli variables with means $u^+_{g(K_i)}$. The sum of the larger variables has the distribution used in the upper tail, so the computed upper tail $\bar F(s)$ is at least the true one, and $P(\bar F(S)\le\alpha/2)\le\alpha/2$. The lower tail is symmetric.
+\end{proof}
+For a general query, let $\eta=\max_K|E[a\mid K]-g(K)|$. The interval of the theorem for general queries covers $\frac1N\sum_iE[a\mid K_i]$, which differs from $\theta$ by at most $\eta$. Widening both ends by $\eta$ restores coverage of $\theta$.
+
+\section{Enclosures of the conditional means}
+The executed policy compares a pseudo-random number $k/2^{53}$ with a stored probability $p$. The stopping probability is therefore $\lceil p2^{53}\rceil/2^{53}$, a dyadic rational. All reach coefficients are computed as integers with scale $2^{-400}$ and are rounded down for the lower bound and up for the upper bound in every step. The binomial coefficients are exact integers, and the stored outputs are exact dyadic rationals. The result is an interval that contains $E[Y\mid K]$ for the procedure as executed. The pseudo-random numbers are treated as independent and uniform.
+
+\section{Certified evaluation of the tests}
+The only assumption is IEEE 754 double-precision arithmetic with correctly rounded $+,-,\times,/$. Let $\epsilon=2^{-53}$.
+\begin{enumerate}
+\item \emph{Weights.} For $H\sim\mathrm{Hyp}(N,T,n)$ the ratio of consecutive weights is $\frac{(T-h)(n-h)}{(h+1)(N-T-n+h+1)}$. Starting from weight 1 at the mode, the weight after $k$ steps has at most $5k$ rounding errors, including the factor $(1+tu_1)/(1+tu_0)$, which is itself rounded up. The program multiplies sums over $L$ terms by $1+12(L+10)\epsilon$, or divides by this factor for a lower bound.
+\item \emph{Range.} The ratios decrease in $h$. If the last ratio $x$ in the evaluated range is below 1, the omitted weights sum to at most $vx/(1-x)$, where $v$ is the last weight. If $x\ge1$, the bound is infinite and no value is rejected.
+\item \emph{Normalization.} The sum of the weights in the evaluated range is a lower bound of the normalizing constant.
+\item \emph{Logarithms.} The products $\prod_i(1+tY_i)$ and the final ratios are evaluated with 50-digit decimals and a margin of $10^{-40}$ per term.
+\item \emph{Tails.} Binomial weights are treated in the same way. The tail of $S$ is a sum of nonnegative products of these upper bounds.
+\end{enumerate}
+The search stores one value of $T$ that is certified as rejected on each side, and monotonicity rejects all values beyond it. A value that is not certified remains in the interval. In 450 random cases, the bounds were compared with 60-digit evaluations, and no bound was violated. The largest difference was about $10^{-12}$.
+\end{document}

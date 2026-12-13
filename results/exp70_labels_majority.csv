@@ -1,0 +1,13 @@
+kind,query,target,L,n,w7,w6,truth,all_items,choices,ours,resolve
+fpc,majority,anger,2547.0,1536.0,83.0,87.0,,,,,
+fpc,majority,anger,9672.0,2836.0,32.0,45.5,,,,,
+fpc,majority,anger,21065.0,2925.0,13.0,38.5,,,,,
+rel20,majority,anger,,,,,128.0,66848.37194402088,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbtbtttttrrr,13497.457697119999,29404.685794025903
+fpc,majority,disgust,2547.0,2087.0,45.0,47.0,,,,,
+fpc,majority,disgust,9672.0,3110.0,18.0,23.0,,,,,
+fpc,majority,disgust,21065.0,3110.0,7.0,17.0,,,,,
+rel20,majority,disgust,,,,,34.0,64163.878379476046,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbtbtttttrrr,23287.952669672282,51269.20828713761
+fpc,majority,fear,2547.0,2333.0,51.0,54.5,,,,,
+fpc,majority,fear,9672.0,3110.0,22.0,33.0,,,,,
+fpc,majority,fear,21065.0,3110.0,8.0,28.0,,,,,
+rel20,majority,fear,,,,,82.0,61980.791466927985,bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbtbtttttrrr,12177.797176315476,36730.0960365107
