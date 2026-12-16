@@ -245,7 +245,7 @@ def fig2():
     path = [(0, 0)]; seq = [1, 1, 0, 1, 1, 1, 1, 1]
     for v in seq: path.append((path[-1][0] + 1, path[-1][1] + v))
     P = np.array(path); ax.plot(P[:, 0], P[:, 1], color=GOLD, lw=3.2, alpha=.9, zorder=2, solid_capstyle="round")
-    ax.text(3.0, 3.75, "item 3", color="#9A6B12", fontsize=11, ha="right", rotation=0)
+    ax.text(3.0, 3.75, "one item", color="#9A6B12", fontsize=11, ha="right", rotation=0)
     c = ok & ~st
     ax.scatter(m[c], x[c], s=34, fc="white", ec="#8A8A8A", lw=.9, zorder=3)
     cmap = plt.cm.Blues; nm = matplotlib.colors.Normalize(-.4, 2.5)

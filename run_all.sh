@@ -14,7 +14,7 @@ for q in majority agree75 contested; do for d in persona chaosnli dices cifar; d
 done; for d in persona chaosnli; do $PY exp79_strong_baseline.py $d $q; done; done
 for q in majority contested; do $PY exp70_labels_fpc_oracle.py labels $q; done
 for q in majority agree75 contested; do $PY exp70_labels_fpc_oracle.py oracle $q; done
-mkdir -p ../figures; $PY fig_paper_v7.py ../figures 1,2,3,4,5
+mkdir -p ../figures; $PY fig1_overview_v9.py ../figures; $PY fig_paper_v7.py ../figures 2,3,4,5
 $PY exp77_exact_coverage.py; $PY exp73_check.py; $PY exp78_new_residual.py; $PY exp81_check_cert.py
 for M in 12 36 50 100 123; do $PY exp65_runtime.py $M; done; $PY exp83_runtime_cert.py 36
 $PY sum76.py; $PY sum79.py; $PY sum80.py
