@@ -38,7 +38,7 @@ python sum76.py; python sum79.py; python sum80.py   # counts in the paper from r
 | Table 7 | `exp46_ablation_cost.py` | `exp46_*.csv` |
 | Figure 5 | `exp42_edge_relative.py`, `exp64b_price_bound_norm.py` | `exp64b_*.csv` |
 | Table 8 | `exp65_runtime.py` and `exp84_planning_total.py` (planning), `exp83_runtime_cert.py` (inference) | printed |
-| Figures 1-5 | `fig_paper_v5.py OUTDIR 1,2,3,4,5` (needs matplotlib and Times New Roman) | PDF, PNG |
+| Figures 1-5 | `fig_paper_v7.py OUTDIR 1,2,3,4,5` (needs matplotlib and Times New Roman) | PDF, PNG |
 
 Queries are named `majority`, `agree75` (strong agreement), and `contested`.
 
