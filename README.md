@@ -36,7 +36,7 @@ python sum76.py; python sum79.py; python sum80.py   # counts in the paper from r
 | Table 5, correction gain, true planning distribution | `exp70_labels_fpc_oracle.py` | `exp70_*.csv` |
 | Table 6 | `exp66b_depth_and_queries.py`, `exp72_random_depth_oracle.py` | `exp66b_*.csv` |
 | Table 7 | `exp46_ablation_cost.py` | `exp46_*.csv` |
-| Figure 5 | `exp42_edge_relative.py`, `exp64b_price_bound_norm.py` | `exp64b_*.csv` |
+| Figure 5 | `exp42_edge_relative.py`, `exp64b_price_bound_norm.py`; grid check `exp65_price_grid.py` | `exp64b_*.csv`, `exp65_price_grid.csv` |
 | Table 8 | `exp65_runtime.py` and `exp84_planning_total.py` (planning), `exp83_runtime_cert.py` (inference) | printed |
 | Figure 1 | `fig1_overview_v9.py OUTDIR` (needs matplotlib and Times New Roman) | PDF, PNG |
 | Figures 2-5 | `fig_paper_v8.py OUTDIR 2,3,4,5` | PDF, PNG |

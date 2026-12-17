@@ -342,7 +342,7 @@ def fig5():
         ax[0].scatter(d.U, d.PoR, color=c, marker=mk, s=52, alpha=.9, ec="white", lw=.6, label=l, zorder=3)
         ax[1].scatter(d.bound, d.PoR, color=c, marker=mk, s=52, alpha=.9, ec="white", lw=.6, zorder=3)
     rho = spearmanr(D.U, D.PoR).correlation; print("spearman U vs price", round(rho, 3), "n", len(D))
-    ax[0].set(xscale="log", xlabel=r"Normalized squared bias $U$", ylabel="Actual price of robustness")
+    ax[0].set(xscale="log", xlabel=r"Normalized squared bias $U$", ylabel="Estimated price of robustness")
     ax[0].text(.06, .42, rf"Spearman $\rho={rho:.2f}$", transform=ax[0].transAxes, fontsize=12.5)
     ax[0].legend(loc="upper left", fontsize=12, handletextpad=.1, borderaxespad=.1)
     ax[0].set_title("(a) Bias and price", loc="left", fontweight="bold")

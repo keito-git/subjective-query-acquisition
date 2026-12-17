@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")/code"; PY=${PY:-python}
 for q in majority agree75 contested; do $PY exp47_designs.py $q; done
-$PY exp45_ballot.py; $PY exp48_lottery.py; $PY exp57_error_table.py; $PY exp44_twalk_mlmc.py; $PY exp51_adaptive_mlmc.py; $PY exp46_ablation_cost.py; $PY exp60_lv_coverage.py; $PY exp42_edge_relative.py; $PY exp64b_price_bound_norm.py; $PY exp66b_depth_and_queries.py; $PY exp72_random_depth_oracle.py; $PY fig2_plan.py
+$PY exp45_ballot.py; $PY exp48_lottery.py; $PY exp57_error_table.py; $PY exp44_twalk_mlmc.py; $PY exp51_adaptive_mlmc.py; $PY exp46_ablation_cost.py; $PY exp60_lv_coverage.py; $PY exp42_edge_relative.py; $PY exp64b_price_bound_norm.py; $PY exp65_price_grid.py; $PY exp66b_depth_and_queries.py; $PY exp72_random_depth_oracle.py; $PY fig2_plan.py
 for q in majority agree75 contested; do
   $PY exp58_fullscan.py $q; $PY exp59_chaosnli_rmse.py $q; $PY exp62_certified.py chaosnli $q
   for d in persona chaosnli; do $PY exp63_same_interval.py $d $q; $PY exp74_bias_aware.py $d $q; done
